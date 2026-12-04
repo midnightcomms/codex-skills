@@ -3,7 +3,7 @@ name: android-analysis-triage-workflow
 description: Triage Android APKs or split APK sets for a user-supplied package name with static and isolated dynamic analysis, then produce an evidence-led analyst handoff. Use for APK reverse-engineering or security triage requests, not ordinary Android app development.
 metadata:
   author: midnightcomms
-  version: 0.3.1
+  version: 0.3.2
 ---
 
 # Android Analysis Triage Workflow
@@ -32,5 +32,7 @@ For a Codex managed sandbox, read the [sandbox runtime preflight](references/cod
 8. Review security controls against current Android documentation and, when requested, OWASP MASVS. Produce a source-linked handoff with APK structure, application flow, permission/native-library tables, URL inventory, a dynamic-run section with log links and image identity, the complete file-change inventory and VirusTotal results, uncertainty notes, and concrete next checks. Include workflow timing and token counts only when records are available.
 
 Read [the triage procedure](references/triage-procedure.md) when performing acquisition, reconstruction, or code-to-permission/native mapping. Read [the public handoff guide](references/public-handoff.md) when writing a report or preparing any artifact for public sharing.
+
+For **every report produced with this skill**, read the [case presentation and execution-trace guide](references/case-presentation.md) and deliver its full local dashboard view as the primary entry point, with the maintained evidence-linked report behind it. Keep all dashboard sections visible even when a phase was not run; label missing observations instead of omitting the view. Use the guide's deeper walkthrough and explorer patterns as the case scope requires.
 
 Static evidence establishes what is packaged and what paths are visible. Runtime evidence applies only to the recorded image, installation, actions, and observation window. If a full dynamic run cannot be completed, state the exact gate that failed; do not imply that the full workflow was completed. A VM and Docker reduce exposure but cannot prove that a guest has zero interaction with its host.
